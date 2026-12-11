@@ -1,0 +1,127 @@
+[
+  {
+    "name": "Employee Registration",
+    "attributes": { "description": "Register a new employee.", "submitLabel": "Register employee" },
+    "fields": [
+      { "id": "a0", "type": "html", "label": "Intro", "name": "intro", "defaultValue": "Please fill in all required fields." },
+      {
+        "id": "a1",
+        "type": "text",
+        "label": "First Name",
+        "name": "firstName",
+        "required": true,
+        "minLength": 2,
+        "maxLength": 50,
+        "validation": "alpha",
+        "layout": "half"
+      },
+      {
+        "id": "a2",
+        "type": "text",
+        "label": "Last Name",
+        "name": "lastName",
+        "required": true,
+        "minLength": 2,
+        "maxLength": 50,
+        "validation": "alpha",
+        "layout": "half"
+      },
+      {
+        "id": "a3",
+        "type": "email",
+        "label": "Email",
+        "name": "email",
+        "required": true,
+        "maxLength": 120,
+        "validation": "none",
+        "layout": "half"
+      },
+      { "id": "a4", "type": "phone", "label": "Phone", "name": "phone", "validation": "none", "layout": "half" },
+      { "id": "a5", "type": "date", "label": "Date of Birth", "name": "dateOfBirth", "required": true, "layout": "third" },
+      {
+        "id": "a6",
+        "type": "select",
+        "label": "Department",
+        "name": "department",
+        "required": true,
+        "options": "HR, IT, Finance, Operations",
+        "layout": "third"
+      },
+      { "id": "a7", "type": "date", "label": "Join Date", "name": "joinDate", "required": true, "layout": "third" },
+      {
+        "id": "a8",
+        "type": "radio",
+        "label": "Employment Type",
+        "name": "employmentType",
+        "required": true,
+        "options": "Full-time, Part-time, Contract"
+      },
+      {
+        "id": "a9",
+        "type": "date",
+        "label": "Contract End Date",
+        "name": "contractEndDate",
+        "required": true,
+        "conditionField": "employmentType",
+        "conditionValue": "Contract"
+      },
+      { "id": "a10", "type": "address", "label": "Address", "name": "address", "maxLength": 500 },
+      { "id": "a11", "type": "file", "label": "Photo", "name": "photo" },
+      { "id": "a12", "type": "checkbox", "label": "I agree to the company policy", "name": "agreeToPolicy", "required": true }
+    ]
+  },
+  {
+    "name": "Leave Application",
+    "attributes": { "description": "Request time off.", "submitLabel": "Apply for leave" },
+    "fields": [
+      { "id": "b1", "type": "reference", "label": "Employee", "name": "employee", "required": true, "refFormId": "@0" },
+      { "id": "b2", "type": "select", "label": "Leave Type", "name": "leaveType", "required": true, "options": "Annual, Sick, Unpaid" },
+      { "id": "b3", "type": "date", "label": "Start Date", "name": "startDate", "required": true, "layout": "half" },
+      { "id": "b4", "type": "date", "label": "End Date", "name": "endDate", "required": true, "layout": "half" },
+      {
+        "id": "b5",
+        "type": "number",
+        "label": "Number of Days",
+        "name": "numberOfDays",
+        "required": true,
+        "minRange": 0.5,
+        "maxRange": 60
+      },
+      { "id": "b6", "type": "textarea", "label": "Reason", "name": "reason", "required": true, "minLength": 10, "maxLength": 500 },
+      { "id": "b7", "type": "checkbox", "label": "Urgent", "name": "urgent" },
+      { "id": "b8", "type": "phone", "label": "Contact During Leave", "name": "contactDuringLeave" }
+    ]
+  },
+  {
+    "name": "Salary Details",
+    "attributes": { "description": "Salary and payment details.", "submitLabel": "Save salary" },
+    "fields": [
+      { "id": "c1", "type": "reference", "label": "Employee", "name": "employee", "required": true, "refFormId": "@0" },
+      {
+        "id": "c2",
+        "type": "number",
+        "label": "Base Salary",
+        "name": "baseSalary",
+        "required": true,
+        "minRange": 0,
+        "maxRange": 10000000,
+        "layout": "half"
+      },
+      { "id": "c3", "type": "number", "label": "Bonus", "name": "bonus", "minRange": 0, "layout": "half" },
+      { "id": "c4", "type": "select", "label": "Currency", "name": "currency", "required": true, "options": "USD, EUR, INR, GBP" },
+      { "id": "c5", "type": "date", "label": "Effective From", "name": "effectiveFrom", "required": true },
+      {
+        "id": "c6",
+        "type": "text",
+        "label": "Bank Account",
+        "name": "bankAccount",
+        "required": true,
+        "minLength": 8,
+        "maxLength": 34,
+        "validation": "alphanumeric"
+      },
+      { "id": "c7", "type": "radio", "label": "Payment Mode", "name": "paymentMode", "options": "Bank transfer, Cheque" },
+      { "id": "c8", "type": "textarea", "label": "Notes", "name": "notes" }
+    ]
+  }
+]

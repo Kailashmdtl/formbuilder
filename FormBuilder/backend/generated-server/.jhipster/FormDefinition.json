@@ -1,0 +1,56 @@
+{
+  "annotations": {
+    "changelogDate": "20261208094823"
+  },
+  "applications": ["FormBuilder"],
+  "fields": [
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "150"
+    },
+    {
+      "fieldName": "attributesJson",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "fieldsJson",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "publicId",
+      "fieldType": "String",
+      "fieldValidateRules": ["unique"]
+    },
+    {
+      "fieldName": "published",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "publishedAt",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "createdAt",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "updatedAt",
+      "fieldType": "Instant"
+    }
+  ],
+  "name": "FormDefinition",
+  "relationships": [
+    {
+      "otherEntityName": "application",
+      "otherEntityRelationshipName": "forms",
+      "relationshipName": "application",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no"
+}

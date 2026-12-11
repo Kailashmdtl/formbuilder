@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Code generation jobs and stored submissions of published forms. -->
+    <changeSet id="20261209100000-1" author="formbuilder">
+        <createTable tableName="generation_job">
+            <column name="id" type="bigint"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="job_key" type="varchar(36)"><constraints nullable="false" unique="true" uniqueConstraintName="ux_generation_job__job_key"/></column>
+            <column name="application_id" type="bigint"><constraints nullable="false"/></column>
+            <column name="owner_login" type="varchar(100)"><constraints nullable="false"/></column>
+            <column name="status" type="varchar(20)"><constraints nullable="false"/></column>
+            <column name="current_step" type="varchar(200)"/>
+            <column name="verify_build" type="boolean" defaultValueBoolean="false"><constraints nullable="false"/></column>
+            <column name="spec_json" type="${clobType}"/>
+            <column name="jdl" type="${clobType}"/>
+            <column name="log" type="${clobType}"/>
+            <column name="error_message" type="varchar(2000)"/>
+            <column name="zip_path" type="varchar(1000)"/>
+            <column name="zip_size" type="bigint"/>
+            <column name="created_at" type="${datetimeType}"><constraints nullable="false"/></column>
+            <column name="started_at" type="${datetimeType}"/>
+            <column name="finished_at" type="${datetimeType}"/>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="generation_job" baseColumnNames="application_id"
+                                 constraintName="fk_generation_job__application_id"
+                                 referencedTableName="application" referencedColumnNames="id" onDelete="CASCADE"/>
+        <createIndex tableName="generation_job" indexName="ix_generation_job__owner_app">
+            <column name="owner_login"/>
+            <column name="application_id"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="20261209100000-2" author="formbuilder">
+        <createTable tableName="form_submission">
+            <column name="id" type="bigint"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="form_id" type="bigint"><constraints nullable="false"/></column>
+            <column name="data_json" type="${clobType}"><constraints nullable="false"/></column>
+            <column name="submitted_at" type="${datetimeType}"><constraints nullable="false"/></column>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="form_submission" baseColumnNames="form_id"
+                                 constraintName="fk_form_submission__form_id"
+                                 referencedTableName="form_definition" referencedColumnNames="id" onDelete="CASCADE"/>
+        <createIndex tableName="form_submission" indexName="ix_form_submission__form">
+            <column name="form_id"/>
+        </createIndex>
+    </changeSet>
+
+    <!-- SQL Server treats NULLs as equal in unique constraints: backfill public_id so new forms can be created. -->
+    <changeSet id="20261209100000-3" author="formbuilder">
+        <update tableName="form_definition">
+            <column name="public_id" valueComputed="CONCAT('legacy-', CAST(id AS VARCHAR(20)))"/>
+            <where>public_id IS NULL</where>
+        </update>
+    </changeSet>
+
+    <!-- "Authentication and user management" settings of the generated application (JSON object of setting -> value). -->
+    <changeSet id="20261209100000-4" author="formbuilder">
+        <addColumn tableName="application">
+            <column name="auth_config_json" type="${clobType}"/>
+        </addColumn>
+    </changeSet>
+</databaseChangeLog>

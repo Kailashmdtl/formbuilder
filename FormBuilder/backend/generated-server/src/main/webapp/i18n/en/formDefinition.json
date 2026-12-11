@@ -1,0 +1,32 @@
+{
+  "formBuilderApp": {
+    "formDefinition": {
+      "home": {
+        "title": "Form Definitions",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Form Definition",
+        "createOrEditLabel": "Create or edit a Form Definition",
+        "notFound": "No Form Definitions found"
+      },
+      "created": "A new Form Definition is created with identifier {{ param }}",
+      "updated": "A Form Definition is updated with identifier {{ param }}",
+      "deleted": "A Form Definition is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Form Definition {{ id }}?"
+      },
+      "detail": {
+        "title": "Form Definition"
+      },
+      "id": "ID",
+      "name": "Name",
+      "attributesJson": "Attributes Json",
+      "fieldsJson": "Fields Json",
+      "publicId": "Public Id",
+      "published": "Published",
+      "publishedAt": "Published At",
+      "createdAt": "Created At",
+      "updatedAt": "Updated At",
+      "application": "Application"
+    }
+  }
+}

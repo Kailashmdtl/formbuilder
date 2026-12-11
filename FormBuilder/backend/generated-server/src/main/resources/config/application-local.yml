@@ -1,0 +1,28 @@
+spring:
+  docker:
+    compose:
+      enabled: false
+  mail:
+    host: localhost
+    port: 25
+  datasource:
+    url: jdbc:h2:file:./data/formbuilder;MODE=MSSQLServer
+    username: sa
+    # explicit empty string: a bare "password:" is null and would let other profiles (secret-samples) override it
+    password: ''
+    driver-class-name: org.h2.Driver
+  h2:
+    console:
+      enabled: true
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+  liquibase:
+    contexts: local
+server:
+  port: 8080
+jhipster:
+  security:
+    authentication:
+      jwt:
+        token-validity-in-seconds: 86400
+        token-validity-in-seconds-for-remember-me: 2592000

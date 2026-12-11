@@ -1,0 +1,72 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (formDefinition(); as formDefinitionRef) {
+      <div>
+        <h2 data-cy="formDefinitionDetailsHeading">
+          <span jhiTranslate="formBuilderApp.formDefinition.detail.title">Form Definition</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ formDefinitionRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="formBuilderApp.formDefinition.name">Name</span></dt>
+          <dd>
+            <span>{{ formDefinitionRef.name }}</span>
+          </dd>
+          <dt><span jhiTranslate="formBuilderApp.formDefinition.attributesJson">Attributes Json</span></dt>
+          <dd>
+            <span>{{ formDefinitionRef.attributesJson }}</span>
+          </dd>
+          <dt><span jhiTranslate="formBuilderApp.formDefinition.fieldsJson">Fields Json</span></dt>
+          <dd>
+            <span>{{ formDefinitionRef.fieldsJson }}</span>
+          </dd>
+          <dt><span jhiTranslate="formBuilderApp.formDefinition.publicId">Public Id</span></dt>
+          <dd>
+            <span>{{ formDefinitionRef.publicId }}</span>
+          </dd>
+          <dt><span jhiTranslate="formBuilderApp.formDefinition.published">Published</span></dt>
+          <dd>
+            <span>{{ formDefinitionRef.published }}</span>
+          </dd>
+          <dt><span jhiTranslate="formBuilderApp.formDefinition.publishedAt">Published At</span></dt>
+          <dd>
+            <span>{{ formDefinitionRef.publishedAt | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="formBuilderApp.formDefinition.createdAt">Created At</span></dt>
+          <dd>
+            <span>{{ formDefinitionRef.createdAt | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="formBuilderApp.formDefinition.updatedAt">Updated At</span></dt>
+          <dd>
+            <span>{{ formDefinitionRef.updatedAt | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="formBuilderApp.formDefinition.application">Application</span></dt>
+          <dd>
+            @if (formDefinition()!.application) {
+              <div>
+                <a [routerLink]="['/application', formDefinition()!.application?.id, 'view']">{{ formDefinitionRef.application?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/form-definition', formDefinitionRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

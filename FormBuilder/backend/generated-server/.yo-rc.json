@@ -1,0 +1,22 @@
+{
+  "generator-jhipster": {
+    "applicationType": "monolith",
+    "authenticationType": "jwt",
+    "baseName": "FormBuilder",
+    "buildTool": "maven",
+    "creationTimestamp": 1702717565518,
+    "defaultCommand": "app",
+    "devDatabaseType": "mssql",
+    "entities": ["Application", "FormDefinition"],
+    "jhipsterVersion": "9.5.0",
+    "jwtSecretKey": "MmRmNTZhMTVhZmY5OGMyMGIwZDkwYjEwN2YwODA2NDVhOWE4NzljZDFmZjBkYWFhYTlkNjA1MDYyNGVmZDZmNTRkZjcyZmRhNzMwZTYwNmQ3ZmMzMGQ2MTM3ODM1ZDE2ZjExNTc5OGZiMDUwYWNiNjM0MWVjNWFjM2Q2NDM4MGM=",
+    "languages": ["en"],
+    "lastLiquibaseTimestamp": 1796723303000,
+    "nativeLanguage": "en",
+    "packageName": "com.formbuilder",
+    "prodDatabaseType": "mssql",
+    "promptValues": {
+      "nativeLanguage": "en"
+    }
+  }
+}
