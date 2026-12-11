@@ -1,0 +1,37 @@
+﻿entity Application {
+    name String required maxlength(150)
+    description TextBlob
+    createdAt Instant
+    updatedAt Instant
+}
+
+entity FormDefinition {
+    name String required maxlength(150)
+    attributesJson TextBlob
+    fieldsJson TextBlob
+    publicId String unique
+    published Boolean required
+    publishedAt Instant
+    createdAt Instant
+    updatedAt Instant
+}
+
+relationship ManyToOne {
+    Application{owner(login) required} to User with builtInEntity
+}
+
+relationship OneToMany {
+    Application{forms} to FormDefinition{application required}
+}
+application {
+    config {
+        baseName FormBuilder
+        applicationType monolith
+        authenticationType jwt
+        buildTool maven
+        packageName com.formbuilder
+        prodDatabaseType mssql
+        devDatabaseType mssql
+    }
+    entities *
+}

@@ -1,0 +1,219 @@
+﻿{
+    "projectName":  "FormBuilder",
+    "frontend":  {
+                     "version":  "22",
+                     "framework":  "Angular",
+                     "preserveExistingFrontend":  true
+                 },
+    "backend":  {
+                    "framework":  "Spring Boot",
+                    "jhipsterVersion":  "9.5.0",
+                    "database":  "Microsoft SQL Server",
+                    "javaVersion":  "21",
+                    "generator":  "JHipster",
+                    "buildTool":  "Maven"
+                },
+    "analysisStatus":  "Frontend models and existing API contracts reviewed",
+    "screens":  [
+                    "Authentication - Signup and Login",
+                    "Applications - List, Create, View and Delete",
+                    "Application Forms - List, Create, View and Delete",
+                    "Form Builder - Create and Configure Form Fields",
+                    "Form Preview - Preview and Validate Form",
+                    "Public Embed - Display Published Form",
+                    "Application Shell - Navigation and User Session"
+                ],
+    "entities":  [
+                     {
+                         "name":  "User",
+                         "fields":  [
+                                        "firstName",
+                                        "lastName",
+                                        "email",
+                                        "passwordHash"
+                                    ],
+                         "notes":  "passwordHash is backend-only; never return it in the User API response"
+                     },
+                     {
+                         "derivedFields":  [
+                                               "formCount"
+                                           ],
+                         "name":  "Application",
+                         "fields":  [
+                                        "name",
+                                        "description",
+                                        "createdAt",
+                                        "updatedAt",
+                                        "owner"
+                                    ]
+                     },
+                     {
+                         "name":  "FormDefinition",
+                         "fields":  [
+                                        "name",
+                                        "attributesJson",
+                                        "fieldsJson",
+                                        "createdAt",
+                                        "updatedAt",
+                                        "publicId",
+                                        "published",
+                                        "publishedAt",
+                                        "application"
+                                    ],
+                         "notes":  "attributesJson stores FormAttributes; fieldsJson stores the FormField array"
+                     },
+                     {
+                         "name":  "FormSubmission",
+                         "fields":  [
+                                        "submissionDataJson",
+                                        "submittedAt",
+                                        "formDefinition"
+                                    ],
+                         "notes":  "Stores public form submission data"
+                     }
+                 ],
+    "relationships":  [
+                          {
+                              "from":  "User",
+                              "to":  "Application",
+                              "description":  "One user can own multiple applications",
+                              "type":  "OneToMany"
+                          },
+                          {
+                              "from":  "Application",
+                              "to":  "FormDefinition",
+                              "description":  "One application can contain multiple forms",
+                              "type":  "OneToMany"
+                          },
+                          {
+                              "from":  "FormDefinition",
+                              "to":  "FormSubmission",
+                              "description":  "One form can receive multiple submissions",
+                              "type":  "OneToMany"
+                          }
+                      ],
+    "apiEndpoints":  [
+                         {
+                             "endpoint":  "/api/auth/signup",
+                             "method":  "POST",
+                             "purpose":  "Register user"
+                         },
+                         {
+                             "endpoint":  "/api/auth/login",
+                             "method":  "POST",
+                             "purpose":  "Authenticate user"
+                         },
+                         {
+                             "endpoint":  "/api/auth/me",
+                             "method":  "GET",
+                             "purpose":  "Get current user"
+                         },
+                         {
+                             "endpoint":  "/api/applications",
+                             "method":  "GET",
+                             "purpose":  "List applications"
+                         },
+                         {
+                             "endpoint":  "/api/applications/{id}",
+                             "method":  "GET",
+                             "purpose":  "Get application"
+                         },
+                         {
+                             "endpoint":  "/api/applications",
+                             "method":  "POST",
+                             "purpose":  "Create application"
+                         },
+                         {
+                             "endpoint":  "/api/applications/{id}",
+                             "method":  "DELETE",
+                             "purpose":  "Delete application"
+                         },
+                         {
+                             "endpoint":  "/api/applications/{appId}/forms",
+                             "method":  "GET",
+                             "purpose":  "List application forms"
+                         },
+                         {
+                             "endpoint":  "/api/applications/{appId}/forms",
+                             "method":  "POST",
+                             "purpose":  "Create form"
+                         },
+                         {
+                             "endpoint":  "/api/forms/{id}",
+                             "method":  "GET",
+                             "purpose":  "Get form"
+                         },
+                         {
+                             "endpoint":  "/api/forms/{id}",
+                             "method":  "PUT",
+                             "purpose":  "Update form"
+                         },
+                         {
+                             "endpoint":  "/api/forms/{id}",
+                             "method":  "DELETE",
+                             "purpose":  "Delete form"
+                         },
+                         {
+                             "endpoint":  "/api/forms/{id}/publish",
+                             "method":  "POST",
+                             "purpose":  "Publish form"
+                         },
+                         {
+                             "endpoint":  "/api/forms/{id}/unpublish",
+                             "method":  "POST",
+                             "purpose":  "Unpublish form"
+                         },
+                         {
+                             "endpoint":  "/api/public/forms/{publicId}",
+                             "method":  "GET",
+                             "purpose":  "Load published public form"
+                         }
+                     ],
+    "workflows":  [
+                      "User signs up with firstName, lastName, email and password",
+                      "User logs in with email and password",
+                      "Backend returns JWT token and User object",
+                      "Angular stores token using localStorage key fb_token",
+                      "Angular sends Bearer token for protected API requests",
+                      "Angular restores user session using GET /api/auth/me",
+                      "User logs out and Angular clears the token",
+                      "User creates and manages applications",
+                      "User creates and configures forms inside applications",
+                      "User previews forms and validates field values",
+                      "User publishes or unpublishes forms",
+                      "Public visitors load published forms using publicId"
+                  ],
+    "validationRules":  [
+                            "Required field validation",
+                            "Email validation",
+                            "Phone validation",
+                            "URL validation",
+                            "Letters-only validation",
+                            "Alphanumeric validation",
+                            "Digits-only validation",
+                            "Custom regular expression validation",
+                            "Minimum and maximum text length",
+                            "Minimum and maximum number range",
+                            "Conditional field visibility",
+                            "Required checkbox validation"
+                        ],
+    "securityRequirements":  [
+                                 "Use JWT-based authentication",
+                                 "Hash passwords securely; never store plain-text passwords",
+                                 "Protect application and form management APIs",
+                                 "Users can access only their own applications and forms",
+                                 "Public form retrieval must not require authentication",
+                                 "Public API responses must not expose private user information",
+                                 "Validate incoming request data on the backend",
+                                 "Validate publicId and publication status before returning a public form",
+                                 "Do not expose passwordHash in API responses"
+                             ],
+    "pendingRequirements":  [
+                                "Confirm exact database field types and constraints",
+                                "Confirm whether form and application deletion should be permanent or soft deletion",
+                                "Design POST /api/public/forms/{publicId}/submissions; this is a proposed new endpoint, not an existing frontend API",
+                                "Confirm file upload storage and access requirements",
+                                "Confirm publicUrl and embedCode URL format",
+                                "Confirm whether public form submissions need spam protection"
+                            ]
+}
